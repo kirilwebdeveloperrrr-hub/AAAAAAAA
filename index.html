@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Friend Camp — Моя зимняя история</title>
+  <style>
+    :root {
+      --bg-1: #07111f;
+      --bg-2: #0d1f35;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --text: #eef6ff;
+      --muted: #a8bfd8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --danger: #f87171;
+      --radius: 20px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #163357 0%, var(--bg-2) 40%, var(--bg-1) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 56px 24px 40px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #7dd3fc, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #06101d;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: rgba(248, 113, 113, 0.25);
+      border-color: rgba(248, 113, 113, 0.65);
+    }
+
+    .btn-small {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .btn-toggle.active {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: var(--success);
+      color: #a7f3d0;
+    }
+
+    .day-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .day-nav a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .day-nav a:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .status-bar {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #bae6fd;
+      min-height: 20px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .day-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .day-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .day-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-num {
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-weight: 800;
+      font-size: 13px;
+      color: #e0f2fe;
+    }
+
+    .day-card h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .day-text {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .media-item {
+      background: rgba(5, 12, 24, 0.65);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #040a14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .media-frame.video-frame {
+      aspect-ratio: 16 / 9;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .media-frame video {
+      object-fit: contain;
+      background: #000;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    .media-frame video.hd-boost {
+      filter: contrast(1.08) saturate(1.12) brightness(1.03);
+    }
+
+    .media-frame img:hover {
+      transform: scale(1.03);
+      cursor: zoom-in;
+    }
+
+    .video-meta {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e0f2fe;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+
+    .remove-item-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .remove-item-btn:hover {
+      background: rgba(248, 113, 113, 0.85);
+      transform: scale(1.08);
+    }
+
+    .fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 10px;
+      background: rgba(10, 22, 40, 0.94);
+      z-index: 2;
+    }
+
+    .fallback code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #7dd3fc;
+      word-break: break-all;
+    }
+
+    .media-caption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      word-break: break-word;
+    }
+
+    .video-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .empty-day {
+      grid-column: 1 / -1;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 16, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: min(94vw, 1100px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-content img,
+    .lightbox-content video {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      background: #000;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      font-size: 28px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      header.hero { padding: 36px 16px 28px; }
+      .day-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <div class="container">
+    <header class="hero">
+      <div class="badge">❄️ IT Friend Camp • 5 дней</div>
+      <h1>Моя зимняя история в IT Friend</h1>
+      <p>
+        Весёлые вечера с друзьями, первые спуски на лыжах, смешные истории на самой большой горке
+        и прогулка по заснеженному горному лесу.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="document.getElementById('bulkInput').click()">
+          📂 Выбрать все фото и видео (сохранятся навсегда)
+        </button>
+        <button class="btn btn-danger" onclick="resetAllMedia()">
+          🗑 Сбросить все фото и видео
+        </button>
+        <input id="bulkInput" type="file" accept="image/*,video/*" multiple />
+      </div>
+
+      <nav class="day-nav">
+        <a href="#day-1">День 1</a>
+        <a href="#day-2">День 2</a>
+        <a href="#day-3">День 3</a>
+        <a href="#day-4">День 4</a>
+        <a href="#day-5">День 5</a>
+      </nav>
+      <div id="statusBar" class="status-bar">Автосохранение включено: добавленные фото и видео остаются на сайте после перезагрузки.</div>
+    </header>
+
+    <main class="timeline">
+      <!-- ДЕНЬ 1 -->
+      <section class="day-card" id="day-1">
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <span class="day-num">ДЕНЬ 1</span>
+            <h2>Приезд и первые приключения</h2>
+          </div>
+          <div class="day-actions">
+            <button class="btn btn-primary btn-small" onclick="addMediaToDay('day-1-grid')">+ Добавить фото/видео</button>
+            <button class="btn btn-danger btn-small" onclick="clearDay('day-1-grid', 'День 1')">Очистить</button>
+          </div>
+        </div>
+        <p class="day-text">
+          Я приехал в лагерь IT Friend, и мне сразу здесь понравилось! Весь день мы с друзьями
+          веселились, гуляли, знакомились с местом, а ночью устраивали смешные прикольчики.
+        </p>
+        <div class="media-grid" id="day-1-grid" data-empty="Пока нет фото и видео — добавь свои файлы кнопкой выше.">
+          <!-- Первое фото -->
+          <div class="media-item" data-filename="photo_5303297159383949866_y_2.jpg">
+            <div class="media-frame">
+              <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
+              <img src="photo_5303297159383949866_y_2.jpg" alt="День 1 — фото" loading="lazy"
+                   onclick="openLightbox('img', this.src, 'День 1 — фото')"
+                   onerror="showFallback(this)" />
+              <div class="fallback">
+                <span>Файл не найден рядом с index.html</span>
+                <code>photo_5303297159383949866_y_2.jpg</code>
+                <button class="btn btn-small" onclick="pickSingleFile(this)">Загрузить этот файл</button>
+              </div>
+            </div>
+            <div class="media-caption">Фото 1-го дня</div>
+          </div>
+
+          <!-- Последнее видео на ~3 секунды -->
+          <div class="media-item" data-filename="-4622144927262860165.mp4">
+            <div class="media-frame video-frame">
+              <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
+              <video src="-4622144927262860165.mp4" controls playsinline preload="auto"
+                     onloadedmetadata="updateVideoMeta(this)"
+                     onerror="showFallback(this)"></video>
+              <span class="video-meta">Загрузка…</span>
+              <div class="fallback">
+                <span>Файл не найден рядом с index.html</span>
+                <code>-4622144927262860165.mp4</code>
+                <button class="btn btn-small" onclick="pickSingleFile(this)">Загрузить этот файл</button>
+              </div>
+            </div>
+            <div class="media-caption">
+              <span>Видео 1-го дня (-4622144927262860165.mp4)</span>
+              <div class="video-controls-bar">
+                <button class="btn btn-small btn-toggle active" onclick="toggleHD(this)">✨ HD-режим</button>
+                <button class="btn btn-small" onclick="openVideoLightbox(this)">⛶ На весь экран</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ДЕНЬ 2 -->
+      <section class="day-card" id="day-2">
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <span class="day-num">ДЕНЬ 2</span>
+            <h2>Горы, лыжи и история с палочками</h2>
+          </div>
+          <div class="day-actions">
+            <button class="btn btn-primary btn-small" onclick="addMediaToDay('day-2-grid')">+ Добавить фото/видео</button>
+            <button class="btn btn-danger btn-small" onclick="clearDay('day-2-grid', 'День 2')">Очистить</button>
+          </div>
+        </div>
+        <p class="day-text">
+          Утром мы поехали в горы кататься на лыжах. Мы съезжали вместе с моим другом Кириллом —
+          сначала я много падал, но быстро научился кататься сам! На следующий заезд у меня
+          получалось уже намного лучше. А когда мы пошли на самую большую горку, у меня упали
+          лыжные палочки — было очень смешно! После этого один мальчик хотел нам помочь, но сам
+          упал и потом поднимался наверх пешком на гору.
+        </p>
+        <div class="media-grid" id="day-2-grid" data-empty="Пока нет фото и видео — добавь свои файлы 2-го дня кнопкой выше.">
+          <!-- Второе фото -->
+          <div class="media-item" data-filename="photo_5303297159383949867_y_2.jpg">
+            <div class="media-frame">
+              <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
+              <img src="photo_5303297159383949867_y_2.jpg" alt="День 2 — мои лыжи" loading="lazy"
+                   onclick="openLightbox('img', this.src, 'День 2 — мои лыжи')"
+                   onerror="showFallback(this)" />
+              <div class="fallback">
+                <span>Файл не найден рядом с index.html</span>
+                <code>photo_5303297159383949867_y_2.jpg</code>
+                <button class="btn btn-small" onclick="pickSingleFile(this)">Загрузить этот файл</button>
+              </div>
+            </div>
+            <div class="media-caption">Мои лыжи (День 2)</div>
+          </div>
+
+          <!-- Видео 1 -->
+          <div class="media-item" data-filename="IMG_0420_2.mp4">
+            <div class="media-frame video-frame">
+              <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
+              <video src="IMG_0420_2.mp4" controls playsinline preload="auto"
+                     onloadedmetadata="updateVideoMeta(this)"
+                     onerror="showFallback(this)"></video>
+              <span class="video-meta">Загрузка…</span>
+              <div class="fallback">
+                <span>Файл не найден рядом с index.html</span>
+                <code>IMG_0420_2.mp4</code>
+                <button class="btn btn-small" onclick="pickSingleFile(this)">Загрузить этот файл</button>
+              </div>
+            </div>
+            <div class="media-caption">
+              <span>Видео 1 (IMG_0420_2.mp4)</span>
+              <div class="video-controls-bar">
+                <button class="btn btn-small btn-toggle active" onclick="toggleHD(this)">✨ HD-режим</button>
+                <button class="btn btn-small" onclick="openVideoLightbox(this)">⛶ На весь экран</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Видео 2 -->
+          <div class="media-item" data-filename="IMG_0409_2.mp4">
+            <div class="media-frame video-frame">
+              <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
+              <video src="IMG_0409_2.mp4" controls playsinline preload="auto"
+                     onloadedmetadata="updateVideoMeta(this)"
+                     onerror="showFallback(this)"></video>
+              <span class="video-meta">Загрузка…</span>
+              <div class="fallback">
+                <span>Файл не найден рядом с index.html</span>
+                <code>IMG_0409_2.mp4</code>
+                <button class="btn btn-small" onclick="pickSingleFile(this)">Загрузить этот файл</button>
+              </div>
+            </div>
+            <div class="media-caption">
+              <span>Видео 2 (IMG_0409_2.mp4)</span>
+              <div class="video-controls-bar">
+                <button class="btn btn-small btn-toggle active" onclick="toggleHD(this)">✨ HD-режим</button>
+                <button class="btn btn-small" onclick="openVideoLightbox(this)">⛶ На весь экран</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Видео 3 -->
+          <div class="media-item" data-filename="IMG_0397.mp4">
+            <div class="media-frame video-frame">
+              <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
+              <video src="IMG_0397.mp4" controls playsinline preload="auto"
+                     onloadedmetadata="updateVideoMeta(this)"
+                     onerror="showFallback(this)"></video>
+              <span class="video-meta">Загрузка…</span>
+              <div class="fallback">
+                <span>Файл не найден рядом с index.html</span>
+                <code>IMG_0397.mp4</code>
+                <button class="btn btn-small" onclick="pickSingleFile(this)">Загрузить этот файл</button>
+              </div>
+            </div>
+            <div class="media-caption">
+              <span>Видео 3 (IMG_0397.mp4)</span>
+              <div class="video-controls-bar">
+                <button class="btn btn-small btn-toggle active" onclick="toggleHD(this)">✨ HD-режим</button>
+                <button class="btn btn-small" onclick="openVideoLightbox(this)">⛶ На весь экран</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Видео 4 -->
+          <div class="media-item" data-filename="IMG_0400.mp4">
+            <div class="media-frame video-frame">
+              <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
+              <video src="IMG_0400.mp4" controls playsinline preload="auto"
+                     onloadedmetadata="updateVideoMeta(this)"
+                     onerror="showFallback(this)"></video>
+              <span class="video-meta">Загрузка…</span>
+              <div class="fallback">
+                <span>Файл не найден рядом с index.html</span>
+                <code>IMG_0400.mp4</code>
+                <button class="btn btn-small" onclick="pickSingleFile(this)">Загрузить этот файл</button>
+              </div>
+            </div>
+            <div class="media-caption">
+              <span>Видео 4 (IMG_0400.mp4)</span>
+              <div class="video-controls-bar">
+                <button class="btn btn-small btn-toggle active" onclick="toggleHD(this)">✨ HD-режим</button>
+                <button class="btn btn-small" onclick="openVideoLightbox(this)">⛶ На весь экран</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ДЕНЬ 3 -->
+      <section class="day-card" id="day-3">
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <span class="day-num">ДЕНЬ 3</span>
+            <h2>Прогулка по снежному горному лесу</h2>
+          </div>
+          <div class="day-actions">
+            <button class="btn btn-primary btn-small" onclick="addMediaToDay('day-3-grid')">+ Добавить фото/видео</button>
+            <button class="btn btn-danger btn-small" onclick="clearDay('day-3-grid', 'День 3')">Очистить</button>
+          </div>
+        </div>
+        <p class="day-text">
+          Мы пошли в горы, где вокруг была невероятная красота — снег, туман и тишина.
+          Долго гуляли по лесу в горах, и мне это безумно понравилось!
+        </p>
+        <div class="media-grid" id="day-3-grid" data-empty="Пока нет фото и видео — добавь свои файлы 3-го дня кнопкой выше.">
+          <!-- Третье фото -->
+          <div class="media-item" data-filename="photo_5303297159383949868_y_2.jpg">
+            <div class="media-frame">
+              <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
+              <img src="photo_5303297159383949868_y_2.jpg" alt="День 3 — горы" loading="lazy"
+                   onclick="openLightbox('img', this.src, 'День 3 — горы')"
+                   onerror="showFallback(this)" />
+              <div class="fallback">
+                <span>Файл не найден рядом с index.html</span>
+                <code>photo_5303297159383949868_y_2.jpg</code>
+                <button class="btn btn-small" onclick="pickSingleFile(this)">Загрузить этот файл</button>
+              </div>
+            </div>
+            <div class="media-caption">Вид на горы (День 3)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ДЕНЬ 4 -->
+      <section class="day-card" id="day-4">
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <span class="day-num">ДЕНЬ 4</span>
+            <h2>Продолжение истории (скоро)</h2>
+          </div>
+          <div class="day-actions">
+            <button class="btn btn-primary btn-small" onclick="addMediaToDay('day-4-grid')">+ Добавить фото/видео</button>
+            <button class="btn btn-danger btn-small" onclick="clearDay('day-4-grid', 'День 4')">Очистить</button>
+          </div>
+        </div>
+        <p class="day-text">
+          Здесь будет история про четвёртый день лагеря IT Friend.
+        </p>
+        <div class="media-grid" id="day-4-grid" data-empty="Место для фото и видео 4-го дня.">
+          <div class="empty-day">Место для фото и видео 4-го дня.</div>
+        </div>
+      </section>
+
+      <!-- ДЕНЬ 5 -->
+      <section class="day-card" id="day-5">
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <span class="day-num">ДЕНЬ 5</span>
+            <h2>Финал смены (скоро)</h2>
+          </div>
+          <div class="day-actions">
+            <button class="btn btn-primary btn-small" onclick="addMediaToDay('day-5-grid')">+ Добавить фото/видео</button>
+            <button class="btn btn-danger btn-small" onclick="clearDay('day-5-grid', 'День 5')">Очистить</button>
+          </div>
+        </div>
+        <p class="day-text">
+          Здесь будет история про пятый, финальный день поездки.
+        </p>
+        <div class="media-grid" id="day-5-grid" data-empty="Место для фото и видео 5-го дня.">
+          <div class="empty-day">Место для фото и видео 5-го дня.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Сделано на память о зимнем лагере IT Friend • 2026
+    </footer>
+  </div>
+
+  <!-- Лайтбокс -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Закрыть">×</button>
+    <div class="lightbox-content" id="lightboxContent"></div>
+  </div>
+
+  <script>
+    // ======= ХРАНИЛИЩЕ INDEXEDDB ДЛЯ ПОСТОЯННОГО СОХРАНЕНИЯ ФОТО И ВИДЕО =======
+    const DB_NAME = 'it_friend_camp_media_v1';
+    const STORE_SLOTS = 'slots';   // сопоставление встроенных карточек по data-filename
+    const STORE_EXTRA = 'extra';   // дополнительные файлы, добавленные кнопкой "+ Добавить фото/видео"
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_SLOTS)) {
+            db.createObjectStore(STORE_SLOTS, { keyPath: 'filename' });
+          }
+          if (!db.objectStoreNames.contains(STORE_EXTRA)) {
+            db.createObjectStore(STORE_EXTRA, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveSlotFile(filename, file) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_SLOTS, 'readwrite');
+        tx.objectStore(STORE_SLOTS).put({ filename, blob: file, type: file.type, name: file.name });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteSlotFile(filename) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_SLOTS, 'readwrite');
+        tx.objectStore(STORE_SLOTS).delete(filename);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function saveExtraFile(record) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_EXTRA, 'readwrite');
+        tx.objectStore(STORE_EXTRA).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteExtraFile(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_EXTRA, 'readwrite');
+        tx.objectStore(STORE_EXTRA).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function clearGridInDB(gridId) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction([STORE_SLOTS, STORE_EXTRA], 'readwrite');
+        const slotStore = tx.objectStore(STORE_SLOTS);
+        const extraStore = tx.objectStore(STORE_EXTRA);
+        grid.querySelectorAll('.media-item').forEach(item => {
+          if (item.dataset.filename) slotStore.delete(item.dataset.filename);
+          if (item.dataset.extraId) extraStore.delete(item.dataset.extraId);
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function clearAllDB() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction([STORE_SLOTS, STORE_EXTRA], 'readwrite');
+        tx.objectStore(STORE_SLOTS).clear();
+        tx.objectStore(STORE_EXTRA).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function restoreSavedMedia() {
+      try {
+        const db = await openDB();
+        let restoredCount = 0;
+
+        // 1) Восстанавливаем встроенные слоты по data-filename
+        const slots = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_SLOTS, 'readonly');
+          const req = tx.objectStore(STORE_SLOTS).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+
+        slots.forEach(entry => {
+          const target = document.querySelector(`.media-item[data-filename="${CSS.escape(entry.filename)}"]`);
+          if (target && entry.blob) {
+            applyBlobToItem(target, entry.blob);
+            restoredCount++;
+          }
+        });
+
+        // 2) Восстанавливаем дополнительные фото/видео в каждом дне
+        const extras = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_EXTRA, 'readonly');
+          const req = tx.objectStore(STORE_EXTRA).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+
+        extras.forEach(entry => {
+          const grid = document.getElementById(entry.gridId);
+          if (grid && entry.blob) {
+            renderExtraItem(grid, entry);
+            restoredCount++;
+          }
+        });
+
+        if (restoredCount > 0) {
+          setStatus(`Загружено сохранённых фото и видео: ${restoredCount}`);
+        }
+      } catch (err) {
+        console.warn('Не удалось прочитать IndexedDB:', err);
+      }
+    }
+
+    // Включаем HD-фильтр на всех видео по умолчанию
+    document.querySelectorAll('video').forEach(v => v.classList.add('hd-boost'));
+
+    function showFallback(el) {
+      const frame = el.closest('.media-frame');
+      if (!frame) return;
+      const fb = frame.querySelector('.fallback');
+      const meta = frame.querySelector('.video-meta');
+      if (fb) fb.style.display = 'flex';
+      if (meta) meta.style.display = 'none';
+    }
+
+    function hideFallback(el) {
+      const frame = el.closest('.media-frame');
+      if (!frame) return;
+      const fb = frame.querySelector('.fallback');
+      if (fb) fb.style.display = 'none';
+    }
+
+    function formatDuration(sec) {
+      if (!isFinite(sec) || sec <= 0) return '';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateVideoMeta(video) {
+      hideFallback(video);
+      const frame = video.closest('.media-frame');
+      const meta = frame.querySelector('.video-meta');
+      if (video.videoWidth && video.videoHeight) {
+        frame.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+      }
+      if (meta) {
+        const res = video.videoWidth ? `${video.videoWidth}×${video.videoHeight}` : 'HD';
+        const dur = formatDuration(video.duration);
+        meta.textContent = dur ? `${res} • ${dur}` : res;
+        meta.style.display = 'inline-block';
+      }
+    }
+
+    function toggleHD(btn) {
+      const item = btn.closest('.media-item');
+      const video = item.querySelector('video');
+      if (!video) return;
+      video.classList.toggle('hd-boost');
+      btn.classList.toggle('active', video.classList.contains('hd-boost'));
+    }
+
+    function openVideoLightbox(btn) {
+      const item = btn.closest('.media-item');
+      const video = item.querySelector('video');
+      if (!video || !video.src) return;
+      openLightbox(
+        'video',
+        video.src,
+        item.querySelector('.media-caption span')?.textContent || 'Видео',
+        video.classList.contains('hd-boost')
+      );
+    }
+
+    function openLightbox(type, src, caption, hdBoost = false) {
+      const lb = document.getElementById('lightbox');
+      const content = document.getElementById('lightboxContent');
+      content.innerHTML = '';
+
+      if (type === 'img') {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = caption || '';
+        content.appendChild(img);
+      } else {
+        const video = document.createElement('video');
+        video.src = src;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        if (hdBoost) video.style.filter = 'contrast(1.08) saturate(1.12) brightness(1.03)';
+        content.appendChild(video);
+      }
+
+      if (caption) {
+        const p = document.createElement('div');
+        p.textContent = caption;
+        p.style.color = '#cbd5e1';
+        p.style.fontSize = '14px';
+        content.appendChild(p);
+      }
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      const content = document.getElementById('lightboxContent');
+      const v = content.querySelector('video');
+      if (v) v.pause();
+      content.innerHTML = '';
+      lb.classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    async function removeItem(btn) {
+      const item = btn.closest('.media-item');
+      const grid = item.closest('.media-grid');
+      const mediaEl = item.querySelector('img, video');
+      if (mediaEl && mediaEl.src && mediaEl.src.startsWith('blob:')) {
+        URL.revokeObjectURL(mediaEl.src);
+      }
+      if (item.dataset.filename) {
+        await deleteSlotFile(item.dataset.filename).catch(() => {});
+      }
+      if (item.dataset.extraId) {
+        await deleteExtraFile(item.dataset.extraId).catch(() => {});
+      }
+      item.remove();
+      ensureEmptyPlaceholder(grid);
+    }
+
+    function ensureEmptyPlaceholder(grid) {
+      if (!grid.querySelector('.media-item')) {
+        grid.innerHTML = `<div class="empty-day">${grid.dataset.empty || 'Пока нет фото и видео.'}</div>`;
+      }
+    }
+
+    async function clearDay(gridId, dayLabel) {
+      await clearGridInDB(gridId).catch(() => {});
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      grid.querySelectorAll('img, video').forEach(el => {
+        if (el.src && el.src.startsWith('blob:')) URL.revokeObjectURL(el.src);
+      });
+      grid.innerHTML = `<div class="empty-day">${grid.dataset.empty || 'Пока нет фото и видео.'}</div>`;
+      setStatus(`${dayLabel}: фото и видео удалены.`);
+    }
+
+    async function resetAllMedia() {
+      await clearAllDB().catch(() => {});
+      document.querySelectorAll('.media-grid').forEach(grid => {
+        grid.querySelectorAll('img, video').forEach(el => {
+          if (el.src && el.src.startsWith('blob:')) URL.revokeObjectURL(el.src);
+        });
+        grid.innerHTML = `<div class="empty-day">${grid.dataset.empty || 'Пока нет фото и видео.'}</div>`;
+      });
+      setStatus('Все фото и видео сброшены из памяти браузера.');
+    }
+
+    // Подстановка файла в конкретную карточку
+    function applyBlobToItem(item, blobOrFile) {
+      const url = URL.createObjectURL(blobOrFile);
+      const img = item.querySelector('img');
+      const video = item.querySelector('video');
+      if (img) {
+        img.src = url;
+        hideFallback(img);
+      } else if (video) {
+        video.src = url;
+        video.load();
+        hideFallback(video);
+      }
+    }
+
+    function pickSingleFile(btn) {
+      const item = btn.closest('.media-item');
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = item.querySelector('video') ? 'video/*' : 'image/*';
+      input.onchange = async () => {
+        if (input.files && input.files[0]) {
+          const file = input.files[0];
+          applyBlobToItem(item, file);
+          if (item.dataset.filename) {
+            await saveSlotFile(item.dataset.filename, file).catch(() => {});
+          }
+          setStatus(`Сохранено навсегда: ${file.name}`);
+        }
+      };
+      input.click();
+    }
+
+    // Массовый выбор файлов с авто-сопоставлением по имени и сохранением в IndexedDB
+    document.getElementById('bulkInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      let matched = 0;
+
+      for (const file of files) {
+        const target = document.querySelector(`.media-item[data-filename="${CSS.escape(file.name)}"]`);
+        if (target) {
+          applyBlobToItem(target, file);
+          await saveSlotFile(file.name, file).catch(() => {});
+          matched++;
+        }
+      }
+
+      setStatus(`Подключено и сохранено навсегда: ${matched} из ${files.length}`);
+      e.target.value = '';
+    });
+
+    function renderExtraItem(grid, entry) {
+      const empty = grid.querySelector('.empty-day');
+      if (empty) empty.remove();
+
+      const url = URL.createObjectURL(entry.blob);
+      const isVideo = (entry.type || '').startsWith('video/');
+      const item = document.createElement('div');
+      item.className = 'media-item';
+      item.dataset.extraId = entry.id;
+
+      const frame = document.createElement('div');
+      frame.className = isVideo ? 'media-frame video-frame' : 'media-frame';
+
+      const removeBtn = document.createElement('button');
+      removeBtn.className = 'remove-item-btn';
+      removeBtn.title = 'Удалить';
+      removeBtn.textContent = '×';
+      removeBtn.onclick = () => removeItem(removeBtn);
+      frame.appendChild(removeBtn);
+
+      const caption = document.createElement('div');
+      caption.className = 'media-caption';
+
+      if (isVideo) {
+        const video = document.createElement('video');
+        video.src = url;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        video.classList.add('hd-boost');
+        video.onloadedmetadata = () => updateVideoMeta(video);
+        frame.appendChild(video);
+
+        const meta = document.createElement('span');
+        meta.className = 'video-meta';
+        meta.textContent = 'HD';
+        frame.appendChild(meta);
+
+        const title = document.createElement('span');
+        title.textContent = entry.name;
+        caption.appendChild(title);
+
+        const bar = document.createElement('div');
+        bar.className = 'video-controls-bar';
+
+        const hdBtn = document.createElement('button');
+        hdBtn.className = 'btn btn-small btn-toggle active';
+        hdBtn.textContent = '✨ HD-режим';
+        hdBtn.onclick = () => toggleHD(hdBtn);
+
+        const fsBtn = document.createElement('button');
+        fsBtn.className = 'btn btn-small';
+        fsBtn.textContent = '⛶ На весь экран';
+        fsBtn.onclick = () => openVideoLightbox(fsBtn);
+
+        bar.append(hdBtn, fsBtn);
+        caption.appendChild(bar);
+      } else {
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = entry.name;
+        img.onclick = () => openLightbox('img', url, entry.name);
+        frame.appendChild(img);
+
+        const title = document.createElement('span');
+        title.textContent = entry.name;
+        caption.appendChild(title);
+      }
+
+      item.append(frame, caption);
+      grid.appendChild(item);
+    }
+
+    // Добавление новых фото/видео в любой день с сохранением в IndexedDB
+    function addMediaToDay(gridId) {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*,video/*';
+      input.multiple = true;
+      input.onchange = async () => {
+        const files = Array.from(input.files || []);
+        if (!files.length) return;
+
+        const grid = document.getElementById(gridId);
+        for (const file of files) {
+          const entry = {
+            id: `${Date.now()}_${Math.random().toString(36).slice(2)}`,
+            gridId,
+            name: file.name,
+            type: file.type,
+            blob: file
+          };
+          renderExtraItem(grid, entry);
+          await saveExtraFile(entry).catch(() => {});
+        }
+
+        setStatus(`Добавлено и сохранено навсегда: ${files.length}`);
+      };
+      input.click();
+    }
+
+    function setStatus(text) {
+      document.getElementById('statusBar').textContent = text;
+    }
+
+    // Восстанавливаем все сохранённые фото и видео при открытии сайта
+    window.addEventListener('DOMContentLoaded', restoreSavedMedia);
+
+    // Анимация падающего снега
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let w, h, flakes = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      flakes = Array.from({ length: Math.min(110, Math.floor(w / 14)) }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.5 + 0.8,
+        d: Math.random() * 1.1 + 0.3,
+        drift: Math.random() * 0.6 - 0.3
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+
+      for (const f of flakes) {
+        f.y += f.d;
+        f.x += f.drift;
+        if (f.y > h) {
+          f.y = -5;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w) f.x = 0;
+        if (f.x < 0) f.x = w;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    drawSnow();
+  </script>
+</body>
+</html>
