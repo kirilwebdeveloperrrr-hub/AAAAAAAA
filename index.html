@@ -255,7 +255,7 @@
 
     .media-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 16px;
     }
 
@@ -266,6 +266,12 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+    }
+
+    .media-item.featured-video {
+      grid-column: 1 / -1;
+      max-width: 720px;
+      width: 100%;
     }
 
     .media-frame {
@@ -281,6 +287,7 @@
 
     .media-frame.video-frame {
       aspect-ratio: 16 / 9;
+      background: #000;
     }
 
     .media-frame img,
@@ -296,7 +303,9 @@
       object-fit: contain;
       background: #000;
       transform: translateZ(0);
+      will-change: transform;
       backface-visibility: hidden;
+      image-rendering: high-quality;
     }
 
     .media-frame video.hd-boost {
@@ -314,13 +323,14 @@
       left: 10px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #e0f2fe;
       font-size: 11px;
       font-weight: 600;
       pointer-events: none;
       backdrop-filter: blur(6px);
+      z-index: 2;
     }
 
     .remove-item-btn {
@@ -401,7 +411,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(3, 8, 16, 0.92);
+      background: rgba(3, 8, 16, 0.94);
       display: none;
       align-items: center;
       justify-content: center;
@@ -415,8 +425,8 @@
     }
 
     .lightbox-content {
-      max-width: min(94vw, 1100px);
-      max-height: 90vh;
+      max-width: min(94vw, 1180px);
+      max-height: 92vh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -426,9 +436,9 @@
     .lightbox-content img,
     .lightbox-content video {
       max-width: 100%;
-      max-height: 80vh;
+      max-height: 82vh;
       border-radius: 14px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
       background: #000;
       object-fit: contain;
     }
@@ -469,11 +479,11 @@
 
   <div class="container">
     <header class="hero">
-      <div class="badge">❄️ IT Friend Camp • 5 дней</div>
+      <div class="badge">❄️ IT Friend Camp • Все 5 дней</div>
       <h1>Моя зимняя история в IT Friend</h1>
       <p>
-        Весёлые вечера с друзьями, первые спуски на лыжах, смешные истории на самой большой горке
-        и прогулка по заснеженному горному лесу.
+        Весёлые вечера с друзьями, первые спуски на лыжах, смешные истории на самой большой горке,
+        прогулка по заснеженному горному лесу, скоростные заезды и тёплое прощание перед дорогой домой в Киев.
       </p>
 
       <div class="hero-actions">
@@ -493,7 +503,7 @@
         <a href="#day-4">День 4</a>
         <a href="#day-5">День 5</a>
       </nav>
-      <div id="statusBar" class="status-bar">Автосохранение включено: добавленные фото и видео остаются на сайте после перезагрузки.</div>
+      <div id="statusBar" class="status-bar">Автосохранение включено: добавленные фото и видео остаются на сайте навсегда.</div>
     </header>
 
     <main class="timeline">
@@ -514,7 +524,6 @@
           веселились, гуляли, знакомились с местом, а ночью устраивали смешные прикольчики.
         </p>
         <div class="media-grid" id="day-1-grid" data-empty="Пока нет фото и видео — добавь свои файлы кнопкой выше.">
-          <!-- Первое фото -->
           <div class="media-item" data-filename="photo_5303297159383949866_y_2.jpg">
             <div class="media-frame">
               <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
@@ -530,7 +539,6 @@
             <div class="media-caption">Фото 1-го дня</div>
           </div>
 
-          <!-- Последнее видео на ~3 секунды -->
           <div class="media-item" data-filename="-4622144927262860165.mp4">
             <div class="media-frame video-frame">
               <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
@@ -575,7 +583,6 @@
           упал и потом поднимался наверх пешком на гору.
         </p>
         <div class="media-grid" id="day-2-grid" data-empty="Пока нет фото и видео — добавь свои файлы 2-го дня кнопкой выше.">
-          <!-- Второе фото -->
           <div class="media-item" data-filename="photo_5303297159383949867_y_2.jpg">
             <div class="media-frame">
               <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
@@ -591,7 +598,6 @@
             <div class="media-caption">Мои лыжи (День 2)</div>
           </div>
 
-          <!-- Видео 1 -->
           <div class="media-item" data-filename="IMG_0420_2.mp4">
             <div class="media-frame video-frame">
               <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
@@ -614,7 +620,6 @@
             </div>
           </div>
 
-          <!-- Видео 2 -->
           <div class="media-item" data-filename="IMG_0409_2.mp4">
             <div class="media-frame video-frame">
               <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
@@ -637,7 +642,6 @@
             </div>
           </div>
 
-          <!-- Видео 3 -->
           <div class="media-item" data-filename="IMG_0397.mp4">
             <div class="media-frame video-frame">
               <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
@@ -660,7 +664,6 @@
             </div>
           </div>
 
-          <!-- Видео 4 -->
           <div class="media-item" data-filename="IMG_0400.mp4">
             <div class="media-frame video-frame">
               <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
@@ -702,7 +705,6 @@
           Долго гуляли по лесу в горах, и мне это безумно понравилось!
         </p>
         <div class="media-grid" id="day-3-grid" data-empty="Пока нет фото и видео — добавь свои файлы 3-го дня кнопкой выше.">
-          <!-- Третье фото -->
           <div class="media-item" data-filename="photo_5303297159383949868_y_2.jpg">
             <div class="media-frame">
               <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
@@ -725,7 +727,7 @@
         <div class="day-header">
           <div class="day-title-wrap">
             <span class="day-num">ДЕНЬ 4</span>
-            <h2>Продолжение истории (скоро)</h2>
+            <h2>Скоростной спуск и крутой вечер</h2>
           </div>
           <div class="day-actions">
             <button class="btn btn-primary btn-small" onclick="addMediaToDay('day-4-grid')">+ Добавить фото/видео</button>
@@ -733,10 +735,32 @@
           </div>
         </div>
         <p class="day-text">
-          Здесь будет история про четвёртый день лагеря IT Friend.
+          На четвёртый день мы поехали кататься на лыжах вместе с моим другом Матвеем и моим братом
+          Жорой. Я уже отлично разогнался — на видео даже видно, как я очень быстро еду, а брат
+          меня заснял! Мне всё безумно понравилось, особенно вечер)))
         </p>
-        <div class="media-grid" id="day-4-grid" data-empty="Место для фото и видео 4-го дня.">
-          <div class="empty-day">Место для фото и видео 4-го дня.</div>
+        <div class="media-grid" id="day-4-grid" data-empty="Добавь видео от брата и другие фото/видео 4-го дня кнопкой выше.">
+          <div class="media-item featured-video" data-filename="video_1.mp4">
+            <div class="media-frame video-frame">
+              <button class="remove-item-btn" title="Удалить" onclick="removeItem(this)">×</button>
+              <video src="video_1.mp4" controls playsinline preload="auto"
+                     onloadedmetadata="updateVideoMeta(this)"
+                     onerror="showFallback(this)"></video>
+              <span class="video-meta">Загрузка HD…</span>
+              <div class="fallback">
+                <span>Файл не найден рядом с index.html</span>
+                <code>video_1.mp4</code>
+                <button class="btn btn-small" onclick="pickSingleFile(this)">Загрузить этот файл</button>
+              </div>
+            </div>
+            <div class="media-caption">
+              <span>Скоростной спуск с братом (video_1.mp4)</span>
+              <div class="video-controls-bar">
+                <button class="btn btn-small btn-toggle active" onclick="toggleHD(this)">✨ HD-режим</button>
+                <button class="btn btn-small" onclick="openVideoLightbox(this)">⛶ На весь экран</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -745,7 +769,7 @@
         <div class="day-header">
           <div class="day-title-wrap">
             <span class="day-num">ДЕНЬ 5</span>
-            <h2>Финал смены (скоро)</h2>
+            <h2>Прогулка по городу и дорога домой в Киев</h2>
           </div>
           <div class="day-actions">
             <button class="btn btn-primary btn-small" onclick="addMediaToDay('day-5-grid')">+ Добавить фото/видео</button>
@@ -753,7 +777,11 @@
           </div>
         </div>
         <p class="day-text">
-          Здесь будет история про пятый, финальный день поездки.
+          Сегодня мы проснулись и пошли в город: скупились в АТБ на дорогу, классно погуляли и
+          много смеялись — было очень весело! Сейчас я сижу и пишу историю за все 5 дней прямо перед
+          выездом домой в Киев. В самом начале мне не понравилось, я ехал в лагерь и вообще ничего
+          не хотел, а сейчас понимаю, что буду очень скучать по всем. Мне здесь безумно понравилось,
+          и я очень надеюсь, что ещё приеду так отдохнуть!
         </p>
         <div class="media-grid" id="day-5-grid" data-empty="Место для фото и видео 5-го дня.">
           <div class="empty-day">Место для фото и видео 5-го дня.</div>
@@ -775,8 +803,8 @@
   <script>
     // ======= ХРАНИЛИЩЕ INDEXEDDB ДЛЯ ПОСТОЯННОГО СОХРАНЕНИЯ ФОТО И ВИДЕО =======
     const DB_NAME = 'it_friend_camp_media_v1';
-    const STORE_SLOTS = 'slots';   // сопоставление встроенных карточек по data-filename
-    const STORE_EXTRA = 'extra';   // дополнительные файлы, добавленные кнопкой "+ Добавить фото/видео"
+    const STORE_SLOTS = 'slots';
+    const STORE_EXTRA = 'extra';
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -868,7 +896,6 @@
         const db = await openDB();
         let restoredCount = 0;
 
-        // 1) Восстанавливаем встроенные слоты по data-filename
         const slots = await new Promise((resolve, reject) => {
           const tx = db.transaction(STORE_SLOTS, 'readonly');
           const req = tx.objectStore(STORE_SLOTS).getAll();
@@ -884,7 +911,6 @@
           }
         });
 
-        // 2) Восстанавливаем дополнительные фото/видео в каждом дне
         const extras = await new Promise((resolve, reject) => {
           const tx = db.transaction(STORE_EXTRA, 'readonly');
           const req = tx.objectStore(STORE_EXTRA).getAll();
@@ -1057,7 +1083,6 @@
       setStatus('Все фото и видео сброшены из памяти браузера.');
     }
 
-    // Подстановка файла в конкретную карточку
     function applyBlobToItem(item, blobOrFile) {
       const url = URL.createObjectURL(blobOrFile);
       const img = item.querySelector('img');
@@ -1090,7 +1115,6 @@
       input.click();
     }
 
-    // Массовый выбор файлов с авто-сопоставлением по имени и сохранением в IndexedDB
     document.getElementById('bulkInput').addEventListener('change', async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
@@ -1182,7 +1206,6 @@
       grid.appendChild(item);
     }
 
-    // Добавление новых фото/видео в любой день с сохранением в IndexedDB
     function addMediaToDay(gridId) {
       const input = document.createElement('input');
       input.type = 'file';
@@ -1214,7 +1237,6 @@
       document.getElementById('statusBar').textContent = text;
     }
 
-    // Восстанавливаем все сохранённые фото и видео при открытии сайта
     window.addEventListener('DOMContentLoaded', restoreSavedMedia);
 
     // Анимация падающего снега
